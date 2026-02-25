@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Conoce la historia de Delicias Snack — Nuestra misión, visión, valores y la historia de un negocio local creado para quitar el antojo con sabor y buena atención."/>
+  <meta name="keywords" content="delicias snack, quiénes somos, snacks, antojitos, frappés, alitas, papas, banderillas, negocio local, misión visión valores"/>
+  <title>Quiénes Somos | Delicias Snack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/global.css"/>
+  <link rel="stylesheet" href="assets/css/nosotros.css"/>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <img src="assets/img/LogoLargo.jpeg" alt="Delicias Snack Logo" class="logo-img"/>
+      <span>Delicias<span class="logo-accent">Snack</span></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="nosotros.html" class="active">Quiénes Somos</a></li>
+      <li><a href="productos.html">Oferta</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="toggleCart()">🛒 <span class="cart-count" id="cart-count">0</span></button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO IMPACTANTE QUIÉNES SOMOS ===== -->
+<section class="about-hero-heroic">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="container">
+    <div class="heroic-grid">
+      <!-- Copy -->
+      <div class="heroic-copy reveal">
+        <span class="heroic-badge">💛 Nuestra esencia</span>
+        <h1 class="heroic-title">
+          Somos el lugar donde el <span class="hp">antojo</span><br/>
+          se convierte en <span class="hy">sonrisa</span>
+        </h1>
+        <p class="heroic-desc">
+          Delicias Snack nace como un negocio local creado para quitar el antojo con sabor real,
+          atención cercana y una experiencia bonita para mamás, niños y universitarios.
+        </p>
+
+        <div class="heroic-cta">
+          <a href="productos.html" class="btn-primary btn-lg">Ver nuestro menú 🍿</a>
+          <a href="#historia" class="btn-outline btn-lg">Conoce nuestra historia</a>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="heroic-stats">
+          <div class="stat">
+            <strong>+1,000</strong>
+            <span>Clientes</span>
+          </div>
+          <div class="stat">
+            <strong>+20</strong>
+            <span>Productos</span>
+          </div>
+          <div class="stat">
+            <strong>3+</strong>
+            <span>Años</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual card -->
+      <div class="heroic-visual reveal">
+        <div class="visual-card">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&q=80" alt="Preparando snacks con amor"/>
+          <div class="visual-float">
+            <span>✨ Hecho con amor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative blobs -->
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+</section>
+
+<!-- ===== STORY ===== -->
+<section class="story-full">
+  <div class="container">
+    <div class="story-timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot dot-pink"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">Inicio</span>
+          <h3>El comienzo</h3>
+          <p>
+            Delicias Snack surge como un pequeño negocio local enfocado en la venta de snacks y comida rápida,
+            pensado para madres de familia, estudiantes y jóvenes que buscan algo rico, rápido y accesible.
+          </p>
+          <p>
+            Desde el inicio, el enfoque fue claro: buen sabor, porciones justas y atención cercana.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot dot-yellow"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">Crecimiento</span>
+          <h3>Reconocimiento en la zona</h3>
+          <p>
+            Con el paso del tiempo, el negocio comenzó a ser reconocido en la colonia por su buen trato
+            y la calidad de productos como alitas, papas, banderillas, frappés y fresas con crema.
+          </p>
+          <p>
+            El boca a boca fue clave para ganar confianza y clientela recurrente.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot dot-blue"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">Identidad</span>
+          <h3>Una marca con personalidad</h3>
+          <p>
+            Se definió una identidad visual más atractiva: colores suaves, una imagen cercana
+            y una comunicación pensada para conectar con mamás y jóvenes.
+          </p>
+          <p>
+            La marca busca transmitir cercanía, antojo, frescura y confianza.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot dot-green"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">Futuro</span>
+          <h3>Lo que viene</h3>
+          <p>
+            Consolidarnos como un negocio local reconocido por su atención, sabor constante
+            y experiencia agradable para cada cliente.
+          </p>
+          <p>
+            Ampliar el menú y fortalecer la presencia digital para llegar a más personas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MISIÓN VISIÓN VALORES ===== -->
+<section class="mvv-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Identidad <span class="highlight-pink">Corporativa</span></h2>
+      <p>Los pilares que guían cada decisión en Delicias Snack</p>
+    </div>
+    <div class="mvv-grid">
+      <div class="mvv-card card-pink reveal">
+        <div class="mvv-icon">🎯</div>
+        <h3>Misión</h3>
+        <p>
+          Brindar comida rápida, snacks y bebidas de calidad, dirigidos principalmente a madres de familia
+          y estudiantes, con una atención al cliente cercana y amable, ofreciendo opciones para consumo
+          en el lugar y para llevar, en un ambiente acogedor y con precios accesibles.
+        </p>
+      </div>
+      <div class="mvv-card card-blue reveal">
+        <div class="mvv-icon">🚀</div>
+        <h3>Visión</h3>
+        <p>
+          Ser un negocio local reconocido por su ambiente acogedor, el sabor de sus productos
+          y la calidez en la atención al cliente, distinguiéndose de otros establecimientos similares
+          en la zona y ampliando gradualmente su oferta de productos.
+        </p>
+      </div>
+      <div class="mvv-card card-yellow reveal">
+        <div class="mvv-icon">💎</div>
+        <h3>Valores</h3>
+        <ul class="values-list">
+          <li>💛 <strong>Respeto</strong> — Trato amable y digno</li>
+          <li>🤝 <strong>Honestidad</strong> — Precios claros y productos reales</li>
+          <li>🌱 <strong>Responsabilidad</strong> — Higiene y compromiso</li>
+          <li>❤️ <strong>Calidez humana</strong> — Atención cercana</li>
+          <li>⚡ <strong>Calidad</strong> — Buen sabor en cada producto</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EQUIPO ===== -->
+<section class="team-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>El <span class="highlight-yellow">Equipo</span> Delicias</h2>
+      <p>Personas reales detrás de cada antojo</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&q=80" alt="Fundadora"/>
+        <h3>Abigail Contreras</h3>
+        <span class="team-role">Fundadora</span>
+        <p>Emprendedora local enfocada en brindar sabor, calidad y atención cercana.</p>
+      </div>
+      <div class="team-card reveal">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt="Operaciones"/>
+        <h3>Carlos</h3>
+        <span class="team-role">Operaciones</span>
+        <p>Encargado de logística, preparación y calidad de los productos.</p>
+      </div>
+      <div class="team-card reveal">
+        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=300&q=80" alt="Marketing"/>
+        <h3>Sofía</h3>
+        <span class="team-role">Marketing</span>
+        <p>Apoya en redes sociales y comunicación con clientes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CIFRAS ===== -->
+<section class="numbers-section">
+  <div class="container">
+    <div class="numbers-grid">
+      <div class="number-card reveal"><div class="number-value">+1,000</div><div class="number-label">Clientes</div></div>
+      <div class="number-card reveal"><div class="number-value">+20</div><div class="number-label">Productos</div></div>
+      <div class="number-card reveal"><div class="number-value">1</div><div class="number-label">Sucursal</div></div>
+      <div class="number-card reveal"><div class="number-value">3+</div><div class="number-label">Años</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CART + CHATBOT -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cart-sidebar">...</aside>
+<div class="chatbot-btn" onclick="toggleChatbot()">💬</div>
+<div class="chatbot-window" id="chatbot-window">...</div>
+
+<footer class="footer">
+  <!-- footer igual que tu proyecto -->
+</footer>
+
+<script src="assets/js/global.js"></script>
+<script src="assets/js/carrito.js"></script>
+<script src="assets/js/chatbot.js"></script>
+</body>
+</html>

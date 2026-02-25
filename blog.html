@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Blog Delicias Snack — Artículos sobre snacks saludables, antojitos mexicanos, marketing digital, recetas y tendencias en ecommerce y ventas online."/>
+  <meta name="keywords" content="blog snacks saludables, recetas antojitos, marketing digital, ecommerce, experiencia de usuario, branding, posicionamiento web, redes sociales"/>
+  <title>Blog | Delicias Snack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/global.css"/>
+  <link rel="stylesheet" href="assets/css/blog.css"/>
+</head>
+<body>
+
+
+
+  
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+   <a href="index.html" class="logo">
+  <img src="assets/img/LogoLargo.jpeg" alt="Delicias Snack Logo" class="logo-img"/>
+  <span>Delicias<span class="logo-accent">Snack</span></span>
+</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="nosotros.html">Quiénes Somos</a></li>
+      <li><a href="productos.html">Oferta</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="blog-hero">
+  <div class="container">
+    <div class="blog-hero-content">
+      <span class="blog-tag">📝 Nuestro Blog</span>
+      <h1>Sabor, <span class="highlight-pink">Salud</span> y Tendencias</h1>
+      <p>Recetas, tips de alimentación, estrategias de marketing digital y todo lo que debes saber sobre snacks saludables y antojitos mexicanos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blog-section">
+  <div class="container">
+    <div class="blog-layout">
+      <main class="blog-main">
+        <div class="blog-grid" id="blog-grid"></div>
+      </main>
+      <aside class="blog-sidebar">
+        <div class="sidebar-widget">
+          <h3>🔍 Buscar</h3>
+          <div class="sidebar-search">
+            <input type="text" id="blog-search" placeholder="Buscar artículos..." oninput="filterBlog()"/>
+          </div>
+        </div>
+        <div class="sidebar-widget">
+          <h3>🏷️ Categorías</h3>
+          <ul class="sidebar-cats">
+            <li onclick="filterBlogCat('all')" class="cat-item active" data-cat="all">📰 Todos los artículos <span>6</span></li>
+            <li onclick="filterBlogCat('recetas')" class="cat-item" data-cat="recetas">🍳 Recetas <span>2</span></li>
+            <li onclick="filterBlogCat('salud')" class="cat-item" data-cat="salud">💚 Salud <span>2</span></li>
+            <li onclick="filterBlogCat('marketing')" class="cat-item" data-cat="marketing">📱 Marketing Digital <span>2</span></li>
+          </ul>
+        </div>
+        <div class="sidebar-widget">
+          <h3>🌟 Populares</h3>
+          <div class="popular-posts" id="popular-posts"></div>
+        </div>
+        <div class="sidebar-widget sidebar-cta">
+          <h3>🎁 ¿Quieres descuentos?</h3>
+          <p>Suscríbete y recibe 10% OFF en tu primera compra.</p>
+          <input type="email" placeholder="Tu email" id="blog-newsletter-email"/>
+          <button class="btn-primary w-full" onclick="blogSubscribe()" style="margin-top:10px;">¡Suscribirme!</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header"><h3>🛒 Tu Carrito</h3><button onclick="toggleCart()">✕</button></div>
+  <div class="cart-items" id="cart-items"><p class="cart-empty">Tu carrito está vacío 😢</p></div>
+  <div class="cart-footer" id="cart-footer" style="display:none"><div class="cart-total">Total: <strong id="cart-total">$0</strong></div><button class="btn-primary w-full" onclick="openCheckout()">Proceder al pago</button></div>
+</aside>
+<div class="chatbot-btn" onclick="toggleChatbot()">💬</div>
+<div class="chatbot-window" id="chatbot-window">
+  <div class="chatbot-header"><span>🤖 DeliBot</span><button onclick="toggleChatbot()">✕</button></div>
+  <div class="chatbot-messages" id="chatbot-messages"></div>
+  <div class="chatbot-input"><input type="text" id="chatbot-input" placeholder="Escribe tu pregunta..." onkeypress="chatEnter(event)"/><button onclick="sendChat()">➤</button></div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo"><svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#ff82aa"/><text x="10" y="27" font-size="16" font-family="Fredoka One" fill="white">DS</text></svg><span>Delicias<span class="logo-accent">Snack</span></span></a><p>Tu tienda online de snacks saludables.</p><div class="social-links"><a href="#" class="social-link">📸</a><a href="#" class="social-link">👍</a><a href="#" class="social-link">🎵</a><a href="https://wa.me/521234567890" class="social-link">💬</a></div></div>
+      <div class="footer-links"><h4>Navegación</h4><ul><li><a href="index.html">Inicio</a></li><li><a href="nosotros.html">Quiénes Somos</a></li><li><a href="productos.html">Catálogo</a></li><li><a href="blog.html">Blog</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="footer-links"><h4>Categorías</h4><ul><li><a href="productos.html#antojitos">Antojitos</a></li><li><a href="productos.html#bebidas">Bebidas</a></li><li><a href="productos.html#snacks">Snacks</a></li><li><a href="productos.html#new">New</a></li></ul></div>
+      <div class="footer-contact"><h4>Contacto</h4><p>📍 Av. Sabor #123, CDMX</p><p>📞 +52 55 1234 5678</p><p>📧 hola@deliciassnack.mx</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Delicias Snack. Todos los derechos reservados.</p></div>
+  </div>
+</footer>
+
+<script src="assets/js/global.js"></script>
+<script src="assets/js/carrito.js"></script>
+<script src="assets/js/chatbot.js"></script>
+<script>
+const BLOG_POSTS = [
+  { id: 1, title: '5 snacks saludables para llevar al trabajo', cat: 'salud', date: '15 Nov 2024', author: 'Sofía G.', readTime: '4 min', excerpt: 'Descubre los mejores snacks saludables que puedes preparar con anticipación para tener energía durante toda la jornada laboral sin caer en tentaciones poco nutritivas.', img: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80', tags: ['snacks saludables', 'trabajo', 'nutrición'] },
+  { id: 2, title: 'Historia del antojito mexicano: sabor con identidad', cat: 'recetas', date: '8 Nov 2024', author: 'Elena G.', readTime: '6 min', excerpt: 'Los antojitos mexicanos tienen una historia milenaria que combina ingredientes prehispánicos con influencias españolas. Conoce el origen de nuestros sabores favoritos y cómo llegaron a convertirse en íconos de nuestra cultura gastronómica.', img: 'https://images.unsplash.com/photo-1570474485685-ace57d90c6a2?w=600&q=80', tags: ['antojitos mexicanos', 'historia', 'cultura'] },
+  { id: 3, title: 'Marketing digital para negocios de alimentos: guía 2024', cat: 'marketing', date: '1 Nov 2024', author: 'Carlos G.', readTime: '8 min', excerpt: 'El posicionamiento web y las redes sociales son herramientas clave para el ecommerce de alimentos. Descubre las estrategias de marketing digital que Delicias Snack usa para aumentar la conversión de clientes y las ventas online.', img: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80', tags: ['marketing digital', 'ecommerce', 'redes sociales'] },
+  { id: 4, title: 'Receta: Papas enchiladas caseras en 10 minutos', cat: 'recetas', date: '25 Oct 2024', author: 'Elena G.', readTime: '3 min', excerpt: 'La receta más buscada de nuestra comunidad. Aprende a hacer las papas enchiladas exactamente como las preparamos en Delicias Snack, con el balance perfecto de chile, chamoy y limón.', img: 'https://images.unsplash.com/photo-1613514785940-daed07799d9b?w=600&q=80', tags: ['receta', 'papas enchiladas', 'fácil'] },
+  { id: 5, title: 'Bebidas naturales vs. bebidas industriales: la diferencia real', cat: 'salud', date: '18 Oct 2024', author: 'Sofía G.', readTime: '5 min', excerpt: 'Cada vez más familias mexicanas optan por bebidas naturales sin conservadores. Te explicamos las diferencias en nutrición, sabor y bienestar entre las bebidas artesanales y las industriales.', img: 'https://images.unsplash.com/photo-1499638673689-79a0b5115d87?w=600&q=80', tags: ['bebidas naturales', 'salud', 'comparativa'] },
+  { id: 6, title: 'Cómo construir un branding auténtico para tu marca de snacks', cat: 'marketing', date: '10 Oct 2024', author: 'Carlos G.', readTime: '7 min', excerpt: 'El branding auténtico es la diferencia entre una marca que perdura y una que desaparece. Conoce cómo construimos la identidad visual y el storytelling de Delicias Snack desde cero con herramientas de marketing digital.', img: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80', tags: ['branding', 'marketing digital', 'identidad de marca'] },
+];
+
+let currentBlogCat = 'all';
+let blogSearch = '';
+
+function renderBlog(posts) {
+  const grid = document.getElementById('blog-grid');
+  if (!grid) return;
+  grid.innerHTML = posts.map(p => `
+    <article class="blog-card reveal">
+      <div class="blog-card-img">
+        <img src="${p.img}" alt="${p.title}" loading="lazy"/>
+        <span class="blog-cat-badge cat-${p.cat}">${getCatName(p.cat)}</span>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-meta">
+          <span>📅 ${p.date}</span>
+          <span>✍️ ${p.author}</span>
+          <span>⏱️ ${p.readTime} lectura</span>
+        </div>
+        <h2>${p.title}</h2>
+        <p>${p.excerpt.substring(0, 140)}...</p>
+        <div class="blog-tags">${p.tags.map(t => `<span class="blog-tag-pill">#${t.replace(/ /g,'')}</span>`).join('')}</div>
+        <button class="btn-outline read-more-btn" onclick="openPost(${p.id})">Leer más →</button>
+      </div>
+    </article>
+  `).join('');
+  initReveal();
+}
+
+function renderPopular() {
+  const el = document.getElementById('popular-posts');
+  if (!el) return;
+  el.innerHTML = BLOG_POSTS.slice(0,3).map(p => `
+    <div class="popular-post" onclick="openPost(${p.id})">
+      <img src="${p.img}" alt="${p.title}" loading="lazy"/>
+      <div>
+        <strong>${p.title.substring(0,45)}...</strong>
+        <small>${p.date}</small>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getCatName(cat) { return {recetas:'🍳 Recetas', salud:'💚 Salud', marketing:'📱 Marketing'}[cat] || cat; }
+
+function filterBlog() {
+  blogSearch = document.getElementById('blog-search').value.toLowerCase();
+  applyBlogFilters();
+}
+function filterBlogCat(cat) {
+  currentBlogCat = cat;
+  document.querySelectorAll('.cat-item').forEach(el => el.classList.toggle('active', el.dataset.cat === cat));
+  applyBlogFilters();
+}
+function applyBlogFilters() {
+  let filtered = BLOG_POSTS;
+  if (currentBlogCat !== 'all') filtered = filtered.filter(p => p.cat === currentBlogCat);
+  if (blogSearch) filtered = filtered.filter(p => p.title.toLowerCase().includes(blogSearch) || p.excerpt.toLowerCase().includes(blogSearch));
+  renderBlog(filtered);
+}
+
+function openPost(id) {
+  const post = BLOG_POSTS.find(p => p.id === id);
+  if (!post) return;
+  alert(`📰 "${post.title}"\n\nEste artículo está en construcción. En una implementación real abriría una página detallada del artículo.\n\n✍️ Por ${post.author} · ${post.date}`);
+}
+
+function blogSubscribe() {
+  const email = document.getElementById('blog-newsletter-email');
+  if (!email || !email.value) { showToast('❌ Por favor ingresa tu email', 'error'); return; }
+  showToast('✅ ¡Suscrito! Recibirás las últimas noticias de Delicias Snack.');
+  email.value = '';
+}
+
+document.addEventListener('DOMContentLoaded', () => { renderBlog(BLOG_POSTS); renderPopular(); });
+</script>
+</body>
+</html>

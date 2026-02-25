@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Contacta a Delicias Snack — WhatsApp, teléfono, ubicación local y formulario de contacto. Atención cercana para pedidos y eventos."/>
+  <meta name="keywords" content="contacto delicias snack, whatsapp snacks, pedidos locales, comida rápida, contacto negocio local"/>
+  <title>Contacto | Delicias Snack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/global.css"/>
+  <link rel="stylesheet" href="assets/css/contacto.css"/>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <img src="assets/img/LogoLargo.jpeg" alt="Delicias Snack Logo" class="logo-img"/>
+      <span>Delicias<span class="logo-accent">Snack</span></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="nosotros.html">Quiénes Somos</a></li>
+      <li><a href="productos.html">Oferta</a></li>
+      <li><a href="contacto.html" class="active">Contacto</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="toggleCart()">🛒 <span class="cart-count" id="cart-count">0</span></button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="contact-hero">
+  <div class="container">
+    <div class="contact-hero-content reveal">
+      <span class="contact-tag">📱 Atención cercana</span>
+      <h1>Contáctanos y <span class="highlight-pink">quita el antojo</span></h1>
+      <p>Pedidos por WhatsApp, consultas rápidas y atención amable para mamás, estudiantes y eventos locales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CANALES RÁPIDOS -->
+<section class="quick-contact">
+  <div class="container">
+    <div class="quick-grid">
+      <a href="https://wa.me/5215512345678?text=Hola%20Delicias%20Snack%2C%20quiero%20hacer%20un%20pedido" class="quick-card qc-green" target="_blank" rel="noopener">
+        <div class="quick-icon">💬</div>
+        <h3>WhatsApp</h3>
+        <p>Canal principal de pedidos</p>
+        <span>+52 55 1234 5678</span>
+      </a>
+      <a href="tel:+5215512345678" class="quick-card qc-blue">
+        <div class="quick-icon">📞</div>
+        <h3>Teléfono</h3>
+        <p>Lun–Dom 12pm–9pm</p>
+        <span>+52 55 1234 5678</span>
+      </a>
+      <a href="mailto:contacto@deliciassnack.mx" class="quick-card qc-pink">
+        <div class="quick-icon">📧</div>
+        <h3>Email</h3>
+        <p>Atención general</p>
+        <span>contacto@deliciassnack.mx</span>
+      </a>
+      <div class="quick-card qc-yellow">
+        <div class="quick-icon">📍</div>
+        <h3>Ubicación</h3>
+        <p>Negocio local</p>
+        <span>Col. Centro (zona de cobertura)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REDES -->
+<section class="social-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Síguenos en <span class="highlight-pink">Redes</span></h2>
+      <p>Promos, menús y horarios en nuestras redes</p>
+    </div>
+    <div class="social-grid">
+      <a href="#" class="social-card sc-ig" target="_blank" rel="noopener">
+        <span class="sc-icon">📸</span><h3>Instagram</h3><p>@deliciassnack</p><span class="sc-followers">Promos semanales</span>
+      </a>
+      <a href="#" class="social-card sc-fb" target="_blank" rel="noopener">
+        <span class="sc-icon">👍</span><h3>Facebook</h3><p>Delicias Snack</p><span class="sc-followers">Menú y avisos</span>
+      </a>
+      <a href="#" class="social-card sc-wa" target="_blank" rel="noopener">
+        <span class="sc-icon">💬</span><h3>WhatsApp</h3><p>Pedidos directos</p><span class="sc-followers">Respuesta rápida</span>
+      </a>
+      <a href="#" class="social-card sc-tk" target="_blank" rel="noopener">
+        <span class="sc-icon">🎵</span><h3>TikTok</h3><p>Videos del menú</p><span class="sc-followers">Contenido diario</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FORM + MAPA -->
+<section class="form-map-section">
+  <div class="container">
+    <div class="form-map-grid">
+      <div class="contact-form-box reveal">
+        <h2>Formulario de <span class="highlight-pink">Contacto</span></h2>
+        <p>Déjanos tus datos y te respondemos por WhatsApp.</p>
+        <form id="lead-form" onsubmit="submitLead(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre *</label>
+              <input type="text" id="lead-name" required placeholder="Tu nombre"/>
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" id="lead-email" required placeholder="tu@correo.com"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>WhatsApp</label>
+            <input type="tel" id="lead-phone" placeholder="+52 55 1234 5678"/>
+          </div>
+          <div class="form-group">
+            <label>Tipo de consulta *</label>
+            <select id="lead-type" required>
+              <option value="">Selecciona</option>
+              <option value="pedido">📦 Pedido</option>
+              <option value="evento">🎉 Evento</option>
+              <option value="sugerencia">💬 Sugerencia</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensaje *</label>
+            <textarea id="lead-message" rows="5" required placeholder="¿Qué se te antoja hoy?"></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full">Enviar 🚀</button>
+        </form>
+      </div>
+
+      <div class="map-box reveal">
+        <h2>Zona de <span class="highlight-blue">Cobertura</span></h2>
+        <div class="map-wrapper">
+          <iframe
+            src="https://www.google.com/maps?q=Centro%20CDMX&output=embed"
+            width="100%" height="300" style="border:0;border-radius:12px;"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <div class="location-info">
+          <div class="loc-item"><span class="loc-icon">📍</span><div><strong>Ubicación</strong><p>Col. Centro (atención local)</p></div></div>
+          <div class="loc-item"><span class="loc-icon">🕐</span><div><strong>Horarios</strong><p>Lun–Dom 12:00 – 21:00</p></div></div>
+          <div class="loc-item"><span class="loc-icon">🚚</span><div><strong>Entrega</strong><p>Zona cercana. Pregunta por cobertura.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-contact-section">
+  <div class="container">
+    <div class="cta-contact-box reveal">
+      <h2>¿Listo para tu <span style="color:var(--yellow)">antojo</span>?</h2>
+      <p>Escríbenos por WhatsApp y te atendemos al momento.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/5215512345678" class="btn-primary" target="_blank" rel="noopener">Pedir por WhatsApp 💬</a>
+        <a href="productos.html" class="btn-outline-white">Ver menú</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/global.js"></script>
+<script src="assets/js/carrito.js"></script>
+<script src="assets/js/chatbot.js"></script>
+<script>
+function submitLead(e) {
+  e.preventDefault();
+  const name = document.getElementById('lead-name').value;
+  if (!name) return;
+  showToast('✅ ¡Gracias ' + name + '! Te contactamos por WhatsApp.');
+  document.getElementById('lead-form').reset();
+}
+</script>
+</body>
+</html>
