@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Delicias Snack — Tu tienda online de snacks saludables, antojitos mexicanos y bebidas naturales. Delivery rápido. Compra fácil. ¡Pruébanos!"/>
-  <meta name="keywords" content="snacks saludables, antojitos mexicanos, bebidas naturales, tienda online, ecommerce, delivery, comida rápida, promociones, ventas online, branding, posicionamiento web, redes sociales, marketing digital, conversión de clientes, experiencia de usuario"/>
-  <title>Delicias Snack | Snacks, Antojitos y Bebidas</title>
+  <meta name="description" content="Delicias Snack — Alitas, frappés, snacks y bebidas preparados al instante. Delivery rápido. ¡Pide ahora!"/>
+  <meta name="keywords" content="snacks, alitas, frappés, bebidas naturales, tienda online, delivery, comida rápida, banderillas coreanas"/>
+  <title>Delicias Snack | Snacks, Alitas y Bebidas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="assets/css/global.css"/>
@@ -13,100 +13,56 @@
 </head>
 <body>
 
-<!-- ===== POPUP PROMOCIONAL ===== -->
-<div id="popup-overlay" class="popup-overlay">
-  <div class="popup-box">
-    <button class="popup-close" onclick="closePopup()">✕</button>
-    <div class="popup-badge">🎉 OFERTA ESPECIAL</div>
-    <h2>¡10% OFF en tu primera compra!</h2>
-    <p>Únete a la familia <strong>Delicias Snack</strong> y disfruta snacks deliciosos con envío express.</p>
-    <input type="email" id="popup-email" placeholder="Tu correo electrónico"/>
-    <button class="btn-primary" onclick="claimPopupOffer()">¡Quiero mi descuento!</button>
-    <p class="popup-skip" onclick="closePopup()">No gracias, lo pienso luego</p>
-  </div>
-</div>
-
 <!-- ===== NAVBAR ===== -->
 <nav class="navbar" id="navbar">
   <div class="nav-container">
-   <a href="index.html" class="logo">
-  <img src="assets/img/LogoLargo.jpeg" alt="Delicias Snack Logo" class="logo-img"/>
-  <span>Delicias<span class="logo-accent">Snack</span></span>
-</a>
+    <a href="index.html" class="logo">
+      <img src="assets/img/LogoLargo.jpeg" alt="Delicias Snack Logo" class="logo-img"/>
+      <span>Delicias<span class="logo-accent">Snack</span></span>
+    </a>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html" class="active">Inicio</a></li>
       <li><a href="nosotros.html">Quiénes Somos</a></li>
       <li><a href="productos.html">Oferta</a></li>
       <li><a href="contacto.html">Contacto</a></li>
-      <li><a href="blog.html">Blog</a></li>
-      
     </ul>
     <div class="nav-actions">
-      <button class="cart-btn" onclick="toggleCart()">
-        🛒 <span class="cart-count" id="cart-count">0</span>
-      </button>
-      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="cart-btn" onclick="toggleCart()">🛒 <span class="cart-count" id="cart-count">0</span></button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
 
-<!-- ===== HERO SECTION ===== -->
 <!-- ===== HERO FULLSCREEN ===== -->
 <section class="hero-full">
   <div class="hero-overlay"></div>
-
+  <div class="hero-particles">
+    <span class="particle p1">🍟</span>
+    <span class="particle p2">🥤</span>
+    <span class="particle p3">🍿</span>
+    <span class="particle p4">🍗</span>
+    <span class="particle p5">✨</span>
+  </div>
   <div class="hero-full-content">
     <span class="hero-badge slide-in">✨ Snacks para antojo, estudio y familia</span>
-    
     <h1 class="hero-title slide-in delay-1">
-      "Snacks al  <span class="highlight-pink">instante</span><br/>
+      "Snacks al <span class="highlight-pink">instante</span><br/>
       antojo <span class="highlight-yellow">constante"</span>
     </h1>
-
-   <p>"Antojos dulces y salados al instante: Alitas,banderillas coreanas, papas, frappes, fresas con crema y mas..."</p>
-
+    <p class="hero-desc slide-in delay-2">Alitas, banderillas coreanas, papas, frappés, fresas con crema y mucho más… preparados al momento para ti. 🔥</p>
     <div class="hero-actions slide-in delay-3">
       <a href="productos.html" class="btn-primary btn-lg">Ver Catálogo 🍿</a>
-      <a href="nosotros.html" class="btn-outline btn-lg">Conócenos</a>
+      <a href="https://wa.me/7731879002?text=Hola!%20Quiero%20hacer%20un%20pedido%20😊" class="btn-wa-hero btn-lg" target="_blank" rel="noopener">Pedir por WhatsApp 💬</a>
+    </div>
+    <div class="hero-stats slide-in delay-3">
+      <div class="hero-stat"><strong>+20</strong><span>Productos</span></div>
+      <div class="hero-stat"><strong>100%</strong><span>Al instante</span></div>
+      <div class="hero-stat"><strong>7 días</strong><span>11am–9:30pm</span></div>
     </div>
   </div>
-</section>
-
-
-<!-- ===== BANNERS PUBLICITARIOS ===== -->
-<section class="banners-section reveal">
-  <div class="container">
-    <div class="banners-grid">
-      <div class="banner banner-pink">
-        <div class="banner-content">
-          <span class="banner-tag">🔥 HOT DEAL</span>
-          <h3>Antojitos 2x1</h3>
-          <p>Solo por esta semana en ventas online</p>
-          <a href="productos.html" class="btn-primary">Comprar ahora</a>
-        </div>
-        <img src="https://images.unsplash.com/photo-1613514785940-daed07799d9b?w=300&q=80" alt="Antojitos en oferta"/>
-      </div>
-      <div class="banner banner-yellow">
-        <div class="banner-content">
-          <span class="banner-tag">⚡ NUEVO</span>
-          <h3>Bebidas Premium</h3>
-          <p>Sabores exóticos con promociones especiales</p>
-          <a href="productos.html#bebidas" class="btn-dark">Explorar</a>
-        </div>
-        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=300&q=80" alt="Bebidas premium"/>
-      </div>
-      <div class="banner banner-blue">
-        <div class="banner-content">
-          <span class="banner-tag">📦 DELIVERY</span>
-          <h3>Envío Gratis</h3>
-          <p>En pedidos mayores a $200 MXN</p>
-          <a href="contacto.html" class="btn-primary">Pedir ahora</a>
-        </div>
-        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=300&q=80" alt="Delivery rápido"/>
-      </div>
-    </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
   </div>
 </section>
 
@@ -118,26 +74,75 @@
       <p>Encuentra exactamente lo que buscas para cada momento</p>
     </div>
     <div class="categories-grid">
-      <a href="productos.html#antojitos" class="category-card cat-pink">
-        <div class="cat-icon">🌮</div>
+      <a href="productos.html#antojitos" class="category-card cat-pink reveal">
+        <div class="cat-icon">🍗</div>
         <h3>¡Para el antojo!</h3>
-        <p>Sabores auténticos</p>
+        <p>Alitas, papas, banderillas</p>
       </a>
-      <a href="productos.html#bebidas" class="category-card cat-blue">
+      <a href="productos.html#bebidas" class="category-card cat-blue reveal">
         <div class="cat-icon">🥤</div>
         <h3>Bebidas</h3>
-        <p>Refrescantes y naturales</p>
+        <p>Frappés y aguas naturales</p>
       </a>
-      <a href="productos.html#snacks" class="category-card cat-yellow">
+      <a href="productos.html#snacks" class="category-card cat-yellow reveal">
         <div class="cat-icon">🍿</div>
         <h3>Snacks</h3>
-        <p>Irresistibles y crocantes</p>
+        <p>Raspados, dorilocos y más</p>
       </a>
-      <a href="productos.html#new" class="category-card cat-green">
+      <a href="productos.html#new" class="category-card cat-green reveal">
         <div class="cat-icon">✨</div>
         <h3>New</h3>
-        <p>Últimas novedades</p>
+        <p>Crepas, nachos, bolis</p>
       </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECCIÓN ESTRELLA — IMAGEN ALITAS ===== -->
+<!--
+  ╔══════════════════════════════════════════════════════╗
+  ║  URL DE LA IMAGEN:                                   ║
+  ║  Coloca tu imagen en: assets/img/alitas-promo.png    ║
+  ║  (Es la imagen que subiste — el flyer de alitas)     ║
+  ╚══════════════════════════════════════════════════════╝
+-->
+<section class="promo-banner-section reveal">
+  <div class="container">
+    <div class="promo-banner-grid">
+
+      <!-- Texto izquierda -->
+      <div class="promo-banner-text">
+        <span class="promo-tag">🍗 El favorito de todos</span>
+        <h2>Perfecto para <span class="highlight-pink">compartir</span>…<br/><em style="font-style:normal;color:#ff82aa;">(o no) 😏</em></h2>
+        <p>Nuestras alitas son preparadas al momento con los mejores sabores: tamarindo habanero, mango habanero o BBQ. Crujientes por fuera, jugosas por dentro. ¡Pídelas ahora!</p>
+        <div class="promo-prices">
+          <div class="promo-price-item">
+            <span class="price-tag">Combo Alitas</span>
+            <strong>$70 MXN</strong>
+          </div>
+          <div class="promo-price-item">
+            <span class="price-tag">Combo Alitas 2.0</span>
+            <strong>$85 MXN</strong>
+          </div>
+        </div>
+        <div class="promo-btns">
+          <a href="productos.html#antojitos" class="btn-primary">¡Quiero mis alitas! 🍗</a>
+          <a href="https://wa.me/7731879002?text=Hola!%20Quiero%20pedir%20las%20Alitas%20😍" class="btn-wa-outline" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Imagen derecha — REEMPLAZA LA URL AQUÍ -->
+      <div class="promo-banner-img-wrap">
+        <div class="promo-img-bg"></div>
+        <img
+          src="assets/img/Oferta.jpeg"
+          alt="Alitas Delicias Snack — El favorito de todos"
+          class="promo-img"
+          loading="lazy"
+        />
+        <div class="promo-badge-float">¡Pídelo ahora! 🔥</div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -146,12 +151,12 @@
 <section class="featured-section reveal">
   <div class="container">
     <div class="section-header">
-      <h2>Productos <span class="highlight-yellow">Estrella</span></h2>
+      <h2>Productos <span class="highlight-yellow">Estrella</span> ⭐</h2>
       <p>Los favoritos de nuestra comunidad</p>
     </div>
-    <div class="products-grid" id="featured-products"></div>
+    <div class="featured-grid" id="featured-products"></div>
     <div class="text-center mt-40">
-      <a href="productos.html" class="btn-primary">Ver todos los productos</a>
+      <a href="productos.html" class="btn-primary">Ver todos los productos →</a>
     </div>
   </div>
 </section>
@@ -161,15 +166,15 @@
   <div class="container">
     <div class="story-grid">
       <div class="story-text">
-        <span class="story-tag">💛 Nuestra historia</span>
-        <h2>Nació en una cocina familiar, <span class="highlight-pink">creció con amor</span></h2>
-        <p>Todo comenzó cuando mamá Elena preparaba sus famosas papas enchiladas para el vecindario. La fila crecía cada fin de semana. Sus hijos, inspirados por esa sonrisa que cada antojito generaba, decidieron llevar esa magia a más familias mexicanas.</p>
-        <p>Hoy, <strong>Delicias Snack</strong> es una marca de branding auténtico, construida sobre recetas reales, ingredientes de calidad y el amor que solo una familia puede dar. Nuestro posicionamiento web refleja quiénes somos: cercanos, auténticos y deliciosos.</p>
-        <a href="nosotros.html" class="btn-outline">Conoce más →</a>
+        <span class="story-tag">🔥 Sabor al instante</span>
+        <h2>Antojos que se disfrutan <span class="highlight-pink">en cada momento</span></h2>
+        <p>En <strong>Delicias Snack</strong> preparamos tus favoritos al momento: papas crujientes, banderillas coreanas irresistibles, frappés cremosos y antojitos que despiertan todos tus sentidos.</p>
+        <p>Perfecto para compartir con amigos, familia o disfrutar mientras estudias. 🎉</p>
+        <a href="productos.html" class="btn-outline">Ver catálogo →</a>
       </div>
       <div class="story-video">
         <div class="video-wrapper">
-          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&mute=1" title="Historia de Delicias Snack" frameborder="0" allowfullscreen loading="lazy"></iframe>
+          <video src="assets/img/video.mp4" autoplay muted loop playsinline></video>
         </div>
       </div>
     </div>
@@ -180,23 +185,38 @@
 <section class="testimonials-section reveal">
   <div class="container">
     <div class="section-header">
-      <h2>Lo que dicen nuestros <span class="highlight-blue">clientes</span></h2>
-      <p>Storyscaping real de personas reales</p>
+      <h2>Lo que dicen nuestros <span class="highlight-pink">clientes</span> 💗</h2>
+      <p>Experiencias reales de personas reales</p>
     </div>
     <div class="testimonials-grid" id="testimonials-grid"></div>
   </div>
 </section>
 
-<!-- ===== CTA SUSCRIPCION ===== -->
-<section class="cta-section reveal">
+<!-- ===== CARRUSEL DE PALABRAS CLAVE ===== -->
+<section class="keywords-section">
+  <div class="kw-header">
+    <p>✦ Nuestra esencia en palabras ✦</p>
+  </div>
+  <div class="kw-row" id="kw-row-1">
+    <div class="kw-track" id="kw-track"></div>
+  </div>
+  <div class="kw-row reverse" id="kw-row-2">
+    <div class="kw-track" id="kw-track-2"></div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="cta-index-section reveal">
   <div class="container">
-    <div class="cta-box">
-      <h2>¿Quieres <span class="highlight-yellow">ofertas exclusivas</span>?</h2>
-      <p>Suscríbete y recibe promociones antes que nadie. Marketing digital que te beneficia.</p>
-      <form class="cta-form" onsubmit="subscribeNewsletter(event)">
-        <input type="email" placeholder="Tu correo electrónico" required/>
-        <button type="submit" class="btn-primary">Suscribirme 🎁</button>
-      </form>
+    <div class="cta-index-box">
+      <div class="cta-index-badge">🔥 ¡Ordena ahora!</div>
+      <h2>¿Ya sabes qué se te <span class="highlight-yellow">antoja</span>?</h2>
+      <p>Escríbenos por WhatsApp o visita nuestro catálogo. Preparamos todo al momento. 🎉</p>
+      <div class="cta-index-btns">
+        <a href="productos.html" class="btn-primary btn-lg">Ver todo el menú 🍿</a>
+        <a href="https://wa.me/7731879002?text=Hola!%20Quiero%20hacer%20un%20pedido%20😊" class="btn-wa-cta btn-lg" target="_blank" rel="noopener">WhatsApp directo 💬</a>
+      </div>
+      <p class="cta-address">📍 Calle 21 de marzo L2, Col. La Amistad &nbsp;|&nbsp; 🕐 11:00 am – 9:30 pm todos los días</p>
     </div>
   </div>
 </section>
@@ -210,12 +230,12 @@
           <svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#ff82aa"/><text x="10" y="27" font-size="16" font-family="Fredoka One" fill="white">DS</text></svg>
           <span>Delicias<span class="logo-accent">Snack</span></span>
         </a>
-        <p>Tu destino favorito para snacks saludables, antojitos mexicanos y bebidas naturales con delivery rápido.</p>
+        <p>El lugar perfecto para disfrutar papas, banderillas, alitas y frappés deliciosos, preparados al instante para compartir con amigos, familia o en tus tardes de estudio.</p>
         <div class="social-links">
-          <a href="#" class="social-link" aria-label="Instagram">📸</a>
-          <a href="#" class="social-link" aria-label="Facebook">👍</a>
-          <a href="#" class="social-link" aria-label="TikTok">🎵</a>
-          <a href="https://wa.me/521234567890" class="social-link" aria-label="WhatsApp">💬</a>
+          <a href="https://www.instagram.com/dlicias.ofcc" class="social-link" aria-label="Instagram" target="_blank">📸</a>
+          <a href="https://www.facebook.com/share/187Cw2PSW8" class="social-link" aria-label="Facebook" target="_blank">👍</a>
+          <a href="https://www.tiktok.com/@dlicias8" class="social-link" aria-label="TikTok" target="_blank">🎵</a>
+          <a href="https://wa.me/7731879002" class="social-link" aria-label="WhatsApp" target="_blank">💬</a>
         </div>
       </div>
       <div class="footer-links">
@@ -224,29 +244,28 @@
           <li><a href="index.html">Inicio</a></li>
           <li><a href="nosotros.html">Quiénes Somos</a></li>
           <li><a href="productos.html">Catálogo</a></li>
-          <li><a href="blog.html">Blog</a></li>
           <li><a href="contacto.html">Contacto</a></li>
         </ul>
       </div>
       <div class="footer-links">
         <h4>Categorías</h4>
         <ul>
-         <li><a href="#para-antojo">¡Para el antojo!</a></li>
-<li><a href="#bebidas">Bebidas</a></li>
-<li><a href="#snacks">Snacks</a></li>
-<li><a href="#new">New</a></li>
+          <li><a href="productos.html#antojitos">¡Para el antojo!</a></li>
+          <li><a href="productos.html#bebidas">Bebidas</a></li>
+          <li><a href="productos.html#snacks">Snacks</a></li>
+          <li><a href="productos.html#new">New</a></li>
         </ul>
       </div>
       <div class="footer-contact">
         <h4>Contacto</h4>
-        <p>📍 Av. Sabor #123, CDMX</p>
-        <p>📞 +52 55 1234 5678</p>
-        <p>📧 hola@deliciassnack.mx</p>
-        <img src="assets/img/qr-code.svg" alt="QR Delicias Snack" class="qr-code"/>
+        <p>📍 Calle 21 de marzo L2, sobre carretera, Col. La Amistad</p>
+        <p>🕓 Horarios: 11:00 a.m. a 9:30 p.m.</p>
+        <p>📞 +52 773 187 90 02</p>
+       
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2024 Delicias Snack. Todos los derechos reservados. | Tienda online · ecommerce · marketing digital</p>
+      <p>© 2025 Delicias Snack. Todos los derechos reservados. | Tienda online · marketing digital</p>
     </div>
   </div>
 </footer>
@@ -267,42 +286,26 @@
   </div>
 </aside>
 
-<!-- ===== MODAL CHECKOUT ===== -->
+<!-- Modal checkout -->
 <div class="modal-overlay" id="checkout-modal" style="display:none">
   <div class="modal-box">
     <button class="modal-close" onclick="closeCheckout()">✕</button>
-    <h2>Finalizar Compra</h2>
+    <h2>📋 Datos de tu Pedido</h2>
+    <p style="color:#9ca3af;font-size:13px;margin-bottom:20px;">Completa tus datos y te contactaremos para confirmar tu entrega.</p>
     <form id="checkout-form" onsubmit="processPayment(event)">
       <div class="form-row">
-        <div class="form-group">
-          <label>Nombre completo *</label>
-          <input type="text" id="pay-name" required placeholder="Tu nombre"/>
-        </div>
-        <div class="form-group">
-          <label>Email *</label>
-          <input type="email" id="pay-email" required placeholder="tu@correo.com"/>
-        </div>
+        <div class="form-group"><label>Nombre completo *</label><input type="text" id="pay-name" required placeholder="Tu nombre completo"/></div>
+        <div class="form-group"><label>Correo electrónico *</label><input type="email" id="pay-email" required placeholder="tu@correo.com"/></div>
       </div>
-      <div class="form-group">
-        <label>Dirección de entrega *</label>
-        <input type="text" id="pay-address" required placeholder="Calle, número, colonia"/>
-      </div>
+      <div class="form-group"><label>Dirección de entrega *</label><input type="text" id="pay-address" required placeholder="Calle, número, colonia, referencia"/></div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Número de tarjeta *</label>
-          <input type="text" id="pay-card" maxlength="19" required placeholder="1234 5678 9012 3456" oninput="formatCard(this)"/>
-        </div>
-        <div class="form-group">
-          <label>CVV *</label>
-          <input type="text" id="pay-cvv" maxlength="3" required placeholder="123"/>
-        </div>
+        <div class="form-group"><label>Número de teléfono *</label><input type="tel" id="pay-phone" required placeholder="773 000 0000"/></div>
+        <div class="form-group"><label>Número alterno (opcional)</label><input type="tel" id="pay-phone2" placeholder="773 000 0000"/></div>
       </div>
-      <div class="form-group">
-        <label>Fecha de vencimiento *</label>
-        <input type="text" id="pay-exp" maxlength="5" required placeholder="MM/AA" oninput="formatExp(this)"/>
-      </div>
-      <div class="checkout-total">Total a pagar: <strong id="checkout-total-display">$0</strong></div>
-      <button type="submit" class="btn-primary w-full">💳 Pagar ahora</button>
+      <div class="form-group"><label>Notas o instrucciones especiales</label><textarea id="pay-notes" rows="3" placeholder="Ej: sin cebolla, toque extra de limón..."></textarea></div>
+      <div class="checkout-total">Total de tu pedido: <strong id="checkout-total-display">$0 MXN</strong></div>
+      <p style="font-size:12px;color:#d1d5db;text-align:center;margin-bottom:16px;">💬 Al confirmar, te contactaremos por WhatsApp para coordinar el pago y la entrega.</p>
+      <button type="submit" class="btn-primary w-full">📲 Confirmar Pedido por WhatsApp</button>
     </form>
   </div>
 </div>
@@ -310,10 +313,7 @@
 <!-- ===== CHATBOT ===== -->
 <div class="chatbot-btn" onclick="toggleChatbot()" title="¿Necesitas ayuda?">💬</div>
 <div class="chatbot-window" id="chatbot-window">
-  <div class="chatbot-header">
-    <span>🤖 DeliBot</span>
-    <button onclick="toggleChatbot()">✕</button>
-  </div>
+  <div class="chatbot-header"><span>🤖 DeliBot</span><button onclick="toggleChatbot()">✕</button></div>
   <div class="chatbot-messages" id="chatbot-messages"></div>
   <div class="chatbot-input">
     <input type="text" id="chatbot-input" placeholder="Escribe tu pregunta..." onkeypress="chatEnter(event)"/>
@@ -321,12 +321,10 @@
   </div>
 </div>
 
-
-
 <script src="assets/js/global.js"></script>
 <script src="assets/js/index.js"></script>
 <script src="assets/js/carrito.js"></script>
 <script src="assets/js/chatbot.js"></script>
-<script src="assets/js/login.js"></script>
+<script src="assets/js/keywords-carousel.js"></script>
 </body>
 </html>

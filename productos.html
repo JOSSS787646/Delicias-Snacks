@@ -13,21 +13,18 @@
 </head>
 <body>
 
-
 <!-- ===== NAVBAR ===== -->
 <nav class="navbar" id="navbar">
   <div class="nav-container">
-   <a href="index.html" class="logo">
-  <img src="assets/img/LogoLargo.jpeg" alt="Delicias Snack Logo" class="logo-img"/>
-  <span>Delicias<span class="logo-accent">Snack</span></span>
-</a>
+    <a href="index.html" class="logo">
+      <img src="assets/img/LogoLargo.jpeg" alt="Delicias Snack Logo" class="logo-img"/>
+      <span>Delicias<span class="logo-accent">Snack</span></span>
+    </a>
     <ul class="nav-links" id="nav-links">
-      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="index.html">Inicio</a></li>
       <li><a href="nosotros.html">Quiénes Somos</a></li>
-      <li><a href="productos.html">Oferta</a></li>
+      <li><a href="productos.html" class="active">Oferta</a></li>
       <li><a href="contacto.html">Contacto</a></li>
-      <li><a href="blog.html">Blog</a></li>
-      
     </ul>
     <div class="nav-actions">
       <button class="cart-btn" onclick="toggleCart()">
@@ -39,7 +36,8 @@
     </div>
   </div>
 </nav>
-<!-- HERO CATÁLOGO -->
+
+<!-- ===== HERO CATÁLOGO ===== -->
 <section class="cat-hero">
   <div class="container">
     <div class="cat-hero-content">
@@ -50,7 +48,7 @@
   </div>
 </section>
 
-<!-- FILTROS -->
+<!-- ===== FILTROS ===== -->
 <section class="filters-section">
   <div class="container">
     <div class="filters-bar">
@@ -66,7 +64,7 @@
   </div>
 </section>
 
-<!-- CATÁLOGO ANTOJITOS -->
+<!-- ===== CATÁLOGO ===== -->
 <section class="catalog-section" id="antojitos">
   <div class="container">
     <div class="section-header">
@@ -74,51 +72,82 @@
       <p id="catalog-subtitle">Explora toda nuestra selección — haz clic en una categoría para filtrar</p>
     </div>
     <div class="products-grid" id="products-grid"></div>
-    <p id="no-results" style="display:none;text-align:center;color:#6b7280;padding:40px;">No encontramos productos con ese criterio 😢</p>
+    <p id="no-results" style="display:none;">No encontramos productos con ese criterio 😢</p>
   </div>
 </section>
 
-<!-- GALERÍA -->
-<section class="gallery-section">
-  <div class="container">
-    <div class="section-header">
-      <h2>Galería <span class="highlight-yellow">de Sabores</span></h2>
-      <p>Una muestra visual de lo que te espera</p>
-    </div>
-    <div class="gallery-grid" id="gallery-grid"></div>
-  </div>
-</section>
-
-<!-- CART, CHECKOUT, CHATBOT -->
+<!-- ===== CART ===== -->
 <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
 <aside class="cart-sidebar" id="cart-sidebar">
-  <div class="cart-header"><h3>🛒 Tu Carrito</h3><button onclick="toggleCart()">✕</button></div>
-  <div class="cart-items" id="cart-items"><p class="cart-empty">Tu carrito está vacío 😢</p></div>
+  <div class="cart-header">
+    <h3>🛒 Tu Carrito</h3>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <p class="cart-empty">Tu carrito está vacío 😢</p>
+  </div>
   <div class="cart-footer" id="cart-footer" style="display:none">
     <div class="cart-total">Total: <strong id="cart-total">$0</strong></div>
     <button class="btn-primary w-full" onclick="openCheckout()">Proceder al pago</button>
   </div>
 </aside>
+
+<!-- ===== MODAL CHECKOUT ===== -->
 <div class="modal-overlay" id="checkout-modal" style="display:none">
   <div class="modal-box">
     <button class="modal-close" onclick="closeCheckout()">✕</button>
-    <h2>Finalizar Compra</h2>
+    <h2>📋 Datos de tu Pedido</h2>
+    <p style="color:#9ca3af;font-size:13px;margin-bottom:20px;">Completa tus datos y te contactaremos para confirmar tu entrega.</p>
+
     <form id="checkout-form" onsubmit="processPayment(event)">
       <div class="form-row">
-        <div class="form-group"><label>Nombre completo *</label><input type="text" id="pay-name" required placeholder="Tu nombre"/></div>
-        <div class="form-group"><label>Email *</label><input type="email" id="pay-email" required placeholder="tu@correo.com"/></div>
+        <div class="form-group">
+          <label>Nombre completo *</label>
+          <input type="text" id="pay-name" required placeholder="Tu nombre completo"/>
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico *</label>
+          <input type="email" id="pay-email" required placeholder="tu@correo.com"/>
+        </div>
       </div>
-      <div class="form-group"><label>Dirección *</label><input type="text" id="pay-address" required placeholder="Calle, número, colonia"/></div>
+
+      <div class="form-group">
+        <label>Dirección de entrega *</label>
+        <input type="text" id="pay-address" required placeholder="Calle, número, colonia, referencia"/>
+      </div>
+
       <div class="form-row">
-        <div class="form-group"><label>Número de tarjeta *</label><input type="text" id="pay-card" maxlength="19" required placeholder="1234 5678 9012 3456" oninput="formatCard(this)"/></div>
-        <div class="form-group"><label>CVV *</label><input type="text" id="pay-cvv" maxlength="3" required placeholder="123"/></div>
+        <div class="form-group">
+          <label>Número de teléfono *</label>
+          <input type="tel" id="pay-phone" required placeholder="773 000 0000"/>
+        </div>
+        <div class="form-group">
+          <label>Número alterno (opcional)</label>
+          <input type="tel" id="pay-phone2" placeholder="773 000 0000"/>
+        </div>
       </div>
-      <div class="form-group"><label>Vencimiento *</label><input type="text" id="pay-exp" maxlength="5" required placeholder="MM/AA" oninput="formatExp(this)"/></div>
-      <div class="checkout-total">Total a pagar: <strong id="checkout-total-display">$0</strong></div>
-      <button type="submit" class="btn-primary w-full">💳 Pagar ahora</button>
+
+      <div class="form-group">
+        <label>Notas o instrucciones especiales</label>
+        <textarea id="pay-notes" rows="3" placeholder="Ej: sin cebolla, toque extra de limón, dejar en portón azul..."></textarea>
+      </div>
+
+      <div class="checkout-total">
+        Total de tu pedido: <strong id="checkout-total-display">$0 MXN</strong>
+      </div>
+
+      <p style="font-size:12px;color:#d1d5db;text-align:center;margin-bottom:16px;">
+        💬 Al confirmar, te contactaremos por WhatsApp para coordinar el pago y la entrega.
+      </p>
+
+      <button type="submit" class="btn-primary w-full">
+        📲 Confirmar Pedido por WhatsApp
+      </button>
     </form>
   </div>
 </div>
+
+<!-- ===== CHATBOT ===== -->
 <div class="chatbot-btn" onclick="toggleChatbot()" title="¿Necesitas ayuda?">💬</div>
 <div class="chatbot-window" id="chatbot-window">
   <div class="chatbot-header"><span>🤖 DeliBot</span><button onclick="toggleChatbot()">✕</button></div>
@@ -129,22 +158,70 @@
   </div>
 </div>
 
-<!-- FOOTER -->
+
+<!-- ===== CARRUSEL DE PALABRAS CLAVE ===== -->
+<section class="keywords-section">
+  <div class="kw-header">
+    <p>✦ Nuestra esencia en palabras ✦</p>
+  </div>
+
+  <!-- Fila 1 — izquierda a derecha -->
+  <div class="kw-row" id="kw-row-1">
+    <div class="kw-track" id="kw-track"></div>
+  </div>
+
+  <!-- Fila 2 — derecha a izquierda -->
+  <div class="kw-row reverse" id="kw-row-2">
+    <div class="kw-track" id="kw-track-2"></div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="logo"><svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#ff82aa"/><text x="10" y="27" font-size="16" font-family="Fredoka One" fill="white">DS</text></svg><span>Delicias<span class="logo-accent">Snack</span></span></a>
-        <p>Tu tienda online de snacks saludables, antojitos mexicanos y bebidas naturales.</p>
+        <a href="index.html" class="logo">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#ff82aa"/><text x="10" y="27" font-size="16" font-family="Fredoka One" fill="white">DS</text></svg>
+          <span>Delicias<span class="logo-accent">Snack</span></span>
+        </a>
+        <p>El lugar perfecto para disfrutar papas, banderillas, alitas y frappes deliciosos, preparados al instante para compartir con amigos, familia o en tus tardes de estudio.</p>
         <div class="social-links">
-          <a href="#" class="social-link">📸</a><a href="#" class="social-link">👍</a><a href="#" class="social-link">🎵</a><a href="https://wa.me/521234567890" class="social-link">💬</a>
+          <a href="https://www.instagram.com/dlicias.ofcc" class="social-link" aria-label="Instagram" target="_blank">📸</a>
+          <a href="https://www.facebook.com/share/187Cw2PSW8" class="social-link" aria-label="Facebook" target="_blank">👍</a>
+          <a href="https://www.tiktok.com/@dlicias8" class="social-link" aria-label="TikTok" target="_blank">🎵</a>
+          <a href="https://wa.me/7731879002" class="social-link" aria-label="WhatsApp" target="_blank">💬</a>
         </div>
       </div>
-      <div class="footer-links"><h4>Navegación</h4><ul><li><a href="index.html">Inicio</a></li><li><a href="nosotros.html">Quiénes Somos</a></li><li><a href="productos.html">Catálogo</a></li><li><a href="blog.html">Blog</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
-      <div class="footer-links"><h4>Categorías</h4><ul><li><a href="#antojitos">Antojitos</a></li><li><a href="#bebidas">Bebidas</a></li><li><a href="#snacks">Snacks</a></li><li><a href="#new">New</a></li></ul></div>
-      <div class="footer-contact"><h4>Contacto</h4><p>📍 Av. Sabor #123, CDMX</p><p>📞 +52 55 1234 5678</p><p>📧 hola@deliciassnack.mx</p><img src="assets/img/qr-code.svg" alt="QR" class="qr-code"/></div>
+      <div class="footer-links">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Quiénes Somos</a></li>
+          <li><a href="productos.html">Catálogo</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Categorías</h4>
+        <ul>
+          <li><a href="#para-antojo">¡Para el antojo!</a></li>
+          <li><a href="#bebidas">Bebidas</a></li>
+          <li><a href="#snacks">Snacks</a></li>
+          <li><a href="#new">New</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <p>📍 Calle 21 de marzo L2, sobre carretera, Col. La Amistad</p>
+        <p>🕓 Horarios: 11:00 a.m. a 9:30 p.m.</p>
+        <p>📞 +52 773 187 90 02</p>
+      
+      </div>
     </div>
-    <div class="footer-bottom"><p>© 2024 Delicias Snack. Todos los derechos reservados.</p></div>
+    <div class="footer-bottom">
+      <p>© 2025 Delicias Snack. Todos los derechos reservados. | Tienda online · ecommerce · marketing digital</p>
+    </div>
   </div>
 </footer>
 
@@ -152,5 +229,6 @@
 <script src="assets/js/productos.js"></script>
 <script src="assets/js/carrito.js"></script>
 <script src="assets/js/chatbot.js"></script>
+<script src="assets/js/keywords-carousel.js"></script>
 </body>
 </html>

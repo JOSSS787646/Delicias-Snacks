@@ -1,0 +1,119 @@
+/* ========================================================
+   KEYWORDS-CAROUSEL.CSS — Delicias Snack
+   Pega este bloque al final de global.css
+======================================================== */
+
+/* ── Sección contenedora ── */
+.keywords-section {
+  padding: 48px 0 52px;
+  background: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Texto encabezado opcional */
+.kw-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.kw-header p {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #d1b3c4;
+}
+
+/* Degradados laterales (efecto fade) */
+.keywords-section::before,
+.keywords-section::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+.keywords-section::before {
+  left: 0;
+  background: linear-gradient(to right, #fff 0%, transparent 100%);
+}
+.keywords-section::after {
+  right: 0;
+  background: linear-gradient(to left, #fff 0%, transparent 100%);
+}
+
+/* ── Fila de carrusel (hay 2 filas) ── */
+.kw-row {
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.kw-row:last-child { margin-bottom: 0; }
+
+/* Track animado */
+.kw-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: kwScroll 38s linear infinite;
+}
+.kw-row.reverse .kw-track {
+  animation: kwScrollReverse 42s linear infinite;
+}
+
+/* Pausa al hover */
+.kw-row:hover .kw-track {
+  animation-play-state: paused;
+}
+
+@keyframes kwScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes kwScrollReverse {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* ── Card individual ── */
+.kw-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 20px 13px;
+  border-radius: 50px;
+  white-space: nowrap;
+  cursor: default;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  flex-shrink: 0;
+}
+.kw-card:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+}
+
+/* Palabra destacada */
+.kw-word {
+  font-family: 'Fredoka One', cursive;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* Descripción pequeña */
+.kw-desc {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9ca3af;
+  line-height: 1.2;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .kw-card { padding: 10px 16px; }
+  .kw-word { font-size: 14px; }
+  .kw-desc { font-size: 10px; }
+  .keywords-section::before,
+  .keywords-section::after { width: 60px; }
+}

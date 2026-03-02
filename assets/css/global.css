@@ -602,3 +602,602 @@ section { padding: 80px 0; }
     height: 28px;
   }
 }
+
+
+
+
+/* ========================================================
+   PARCHE GLOBAL.CSS — Agrega esto AL FINAL de global.css
+   Corrige: navbar móvil, carrito, botones qty
+======================================================== */
+
+/* ---- NAVBAR RESPONSIVE ---- */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: #fff;
+    padding: 16px 0;
+    gap: 0;
+    order: 3;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    border-top: 1px solid #ffe0ec;
+    z-index: 100;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-bottom: 1px solid #fff0f5;
+    color: #1a1a2e;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-links a:hover {
+    background: #fff0f5;
+    color: #ff82aa;
+  }
+
+  .hamburger {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 6px;
+    z-index: 200;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2.5px;
+    background: #1a1a2e;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .hamburger.active span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 769px) {
+  .hamburger {
+    display: none !important;
+  }
+  .nav-links {
+    display: flex !important;
+  }
+}
+
+/* ---- CARRITO SIDEBAR ---- */
+.cart-sidebar {
+  position: fixed;
+  top: 0;
+  right: -380px;
+  width: 360px;
+  max-width: 100vw;
+  height: 100%;
+  background: #fff;
+  z-index: 1001;
+  box-shadow: -4px 0 30px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+  overflow: hidden;
+}
+
+.cart-sidebar.open {
+  right: 0;
+}
+
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.cart-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid #ffe0ec;
+  flex-shrink: 0;
+}
+
+.cart-header h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.cart-header button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #888;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.cart-header button:hover { background: #fff0f5; color: #ff82aa; }
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-empty {
+  text-align: center;
+  color: #aaa;
+  font-size: 15px;
+  margin-top: 40px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #fff8fb;
+  border-radius: 12px;
+  padding: 10px;
+  border: 1px solid #ffe0ec;
+}
+
+.cart-item img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-name {
+  font-weight: 700;
+  font-size: 13px;
+  color: #1a1a2e;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-item-price {
+  font-size: 13px;
+  color: #ff82aa;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid #ff82aa;
+  background: #fff;
+  color: #ff82aa;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  padding: 0;
+  line-height: 1;
+}
+
+.qty-btn:hover {
+  background: #ff82aa;
+  color: white;
+}
+
+.cart-item-qty span {
+  font-weight: 700;
+  font-size: 14px;
+  min-width: 18px;
+  text-align: center;
+}
+
+.cart-remove-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: color 0.2s;
+  align-self: flex-start;
+}
+.cart-remove-btn:hover { color: #ff82aa; }
+
+.cart-footer {
+  padding: 16px;
+  border-top: 1px solid #ffe0ec;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.cart-total {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 12px;
+  text-align: right;
+}
+
+.cart-total strong {
+  color: #ff82aa;
+  font-size: 18px;
+}
+
+/* ---- CART BUTTON ---- */
+.cart-btn {
+  background: #ff82aa;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+.cart-btn:hover {
+  background: #ff5a90;
+  transform: scale(1.05);
+}
+
+.cart-count {
+  background: white;
+  color: #ff82aa;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* ---- MODAL CHECKOUT RESPONSIVE ---- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-box {
+  background: white;
+  border-radius: 20px;
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #f5f5f5;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .cart-sidebar {
+    width: 100vw;
+  }
+  .modal-box {
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+  .form-row {
+    flex-direction: column;
+  }
+}
+
+/* ---- TOAST ANIMATION ---- */
+@keyframes slideIn {
+  from { transform: translateX(100px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* ---- UTIL ---- */
+.w-full { width: 100%; }
+
+
+/* ====================================================
+   Agrega esto al final de global_patch.css
+   (o al final de tu global.css junto con el parche anterior)
+   Estilos para textarea y modal actualizado
+==================================================== */
+
+.modal-box h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 4px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #444;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 10px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #ff82aa;
+  box-shadow: 0 0 0 3px rgba(255,130,170,0.15);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.checkout-total {
+  background: #fff0f5;
+  border: 1.5px solid #ffcce0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a2e;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.checkout-total strong {
+  color: #ff82aa;
+  font-size: 18px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff82aa, #ff5a90);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(255,90,144,0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255,90,144,0.4);
+}
+
+/* ========================================================
+   KEYWORDS-CAROUSEL.CSS — Delicias Snack
+   Pega este bloque al final de global.css
+======================================================== */
+
+/* ── Sección contenedora ── */
+.keywords-section {
+  padding: 48px 0 52px;
+  background: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Texto encabezado opcional */
+.kw-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.kw-header p {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #d1b3c4;
+}
+
+/* Degradados laterales (efecto fade) */
+.keywords-section::before,
+.keywords-section::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+.keywords-section::before {
+  left: 0;
+  background: linear-gradient(to right, #fff 0%, transparent 100%);
+}
+.keywords-section::after {
+  right: 0;
+  background: linear-gradient(to left, #fff 0%, transparent 100%);
+}
+
+/* ── Fila de carrusel (hay 2 filas) ── */
+.kw-row {
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.kw-row:last-child { margin-bottom: 0; }
+
+/* Track animado */
+.kw-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: kwScroll 38s linear infinite;
+}
+.kw-row.reverse .kw-track {
+  animation: kwScrollReverse 42s linear infinite;
+}
+
+/* Pausa al hover */
+.kw-row:hover .kw-track {
+  animation-play-state: paused;
+}
+
+@keyframes kwScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes kwScrollReverse {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* ── Card individual ── */
+.kw-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 20px 13px;
+  border-radius: 50px;
+  white-space: nowrap;
+  cursor: default;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  flex-shrink: 0;
+}
+.kw-card:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+}
+
+/* Palabra destacada */
+.kw-word {
+  font-family: 'Fredoka One', cursive;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* Descripción pequeña */
+.kw-desc {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9ca3af;
+  line-height: 1.2;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .kw-card { padding: 10px 16px; }
+  .kw-word { font-size: 14px; }
+  .kw-desc { font-size: 10px; }
+  .keywords-section::before,
+  .keywords-section::after { width: 60px; }
+}

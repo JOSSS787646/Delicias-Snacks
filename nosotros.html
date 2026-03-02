@@ -25,7 +25,7 @@
       <li><a href="nosotros.html" class="active">Quiénes Somos</a></li>
       <li><a href="productos.html">Oferta</a></li>
       <li><a href="contacto.html">Contacto</a></li>
-      <li><a href="blog.html">Blog</a></li>
+
     </ul>
     <div class="nav-actions">
       <button class="cart-btn" onclick="toggleCart()">🛒 <span class="cart-count" id="cart-count">0</span></button>
@@ -78,7 +78,7 @@
       <!-- Visual card -->
       <div class="heroic-visual reveal">
         <div class="visual-card">
-          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&q=80" alt="Preparando snacks con amor"/>
+          <img src="assets/img//imagen2.png" alt="Preparando snacks con amor"/>
           <div class="visual-float">
             <span>✨ Hecho con amor</span>
           </div>
@@ -206,26 +206,13 @@
   <div class="container">
     <div class="section-header">
       <h2>El <span class="highlight-yellow">Equipo</span> Delicias</h2>
-      <p>Personas reales detrás de cada antojo</p>
+      <p>Persona real detrás de cada antojo</p>
     </div>
     <div class="team-grid">
       <div class="team-card reveal">
-        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&q=80" alt="Fundadora"/>
-        <h3>Abigail Contreras</h3>
+        <h3>Abigail Contreras Torres</h3>
         <span class="team-role">Fundadora</span>
         <p>Emprendedora local enfocada en brindar sabor, calidad y atención cercana.</p>
-      </div>
-      <div class="team-card reveal">
-        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt="Operaciones"/>
-        <h3>Carlos</h3>
-        <span class="team-role">Operaciones</span>
-        <p>Encargado de logística, preparación y calidad de los productos.</p>
-      </div>
-      <div class="team-card reveal">
-        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=300&q=80" alt="Marketing"/>
-        <h3>Sofía</h3>
-        <span class="team-role">Marketing</span>
-        <p>Apoya en redes sociales y comunicación con clientes.</p>
       </div>
     </div>
   </div>
@@ -243,18 +230,86 @@
   </div>
 </section>
 
+
+
 <!-- CART + CHATBOT -->
 <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
 <aside class="cart-sidebar" id="cart-sidebar">...</aside>
 <div class="chatbot-btn" onclick="toggleChatbot()">💬</div>
 <div class="chatbot-window" id="chatbot-window">...</div>
 
+
+<!-- ===== CARRUSEL DE PALABRAS CLAVE ===== -->
+<section class="keywords-section">
+  <div class="kw-header">
+    <p>✦ Nuestra esencia en palabras ✦</p>
+  </div>
+
+  <!-- Fila 1 — izquierda a derecha -->
+  <div class="kw-row" id="kw-row-1">
+    <div class="kw-track" id="kw-track"></div>
+  </div>
+
+  <!-- Fila 2 — derecha a izquierda -->
+  <div class="kw-row reverse" id="kw-row-2">
+    <div class="kw-track" id="kw-track-2"></div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
 <footer class="footer">
-  <!-- footer igual que tu proyecto -->
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#ff82aa"/><text x="10" y="27" font-size="16" font-family="Fredoka One" fill="white">DS</text></svg>
+          <span>Delicias<span class="logo-accent">Snack</span></span>
+        </a>
+       <p>El lugar perfecto para disfrutar papas, banderillas, alitas y frappes deliciosos, preparados al instante para compartir con amigos, familia o en tus tardes de estudio.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">📸</a>
+          <a href="#" class="social-link" aria-label="Facebook">👍</a>
+          <a href="#" class="social-link" aria-label="TikTok">🎵</a>
+          <a href="https://wa.me/521234567890" class="social-link" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Quiénes Somos</a></li>
+          <li><a href="productos.html">Catálogo</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Categorías</h4>
+        <ul>
+         <li><a href="#para-antojo">¡Para el antojo!</a></li>
+<li><a href="#bebidas">Bebidas</a></li>
+<li><a href="#snacks">Snacks</a></li>
+<li><a href="#new">New</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <p>📍 Ubicacion: Calle 21 de marzo L2, sobre carretera, en la colonia La Amistad</p>
+        <p>🕓 Horarios: 11:00 a.m. a 9:30 p.m.
+        </p>
+        <p>📞 +52 773 187 90 02</p>
+      
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Delicias Snack. Todos los derechos reservados. | Tienda online · ecommerce · marketing digital</p>
+    </div>
+  </div>
 </footer>
 
 <script src="assets/js/global.js"></script>
 <script src="assets/js/carrito.js"></script>
 <script src="assets/js/chatbot.js"></script>
+<script src="assets/js/keywords-carousel.js"></script>
 </body>
 </html>
